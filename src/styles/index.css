@@ -1,0 +1,137 @@
+/* ============================================
+   index.css — Sistema de diseño global
+   ============================================
+   Diseño clásico de club de ajedrez: tonos café, 
+   crema, madera, verde oscuro, marfil.
+*/
+
+/* === Google Fonts === */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* === CSS Custom Properties (Design Tokens) === */
+:root {
+  /* Paleta clásica — club de ajedrez */
+  --bg-primary: #2b2b2b;
+  --bg-secondary: #333333;
+  --bg-tertiary: #3d3d3d;
+  --bg-elevated: #454545;
+  --bg-panel: #2f2f2f;
+
+  /* Colores del tablero — estilo lichess */
+  --board-light: #F0D9B5;
+  --board-dark: #B58863;
+  --board-light-hover: #f5e1c0;
+  --board-dark-hover: #c49b7a;
+  --board-selected: rgba(255, 255, 100, 0.45);
+  --board-legal-move: rgba(0, 0, 0, 0.12);
+  --board-legal-capture: rgba(0, 0, 0, 0.12);
+  --board-last-move: rgba(155, 199, 0, 0.42);
+  --board-check: rgba(208, 0, 0, 0.55);
+
+  /* Colores de acento — sobrios */
+  --accent-primary: #769656;
+  --accent-secondary: #629924;
+  --accent-success: #629924;
+  --accent-danger: #c03030;
+  --accent-warning: #c09030;
+  --accent-gold: #b8860b;
+
+  /* Texto */
+  --text-primary: #e8e6e3;
+  --text-secondary: #bababa;
+  --text-tertiary: #888888;
+  --text-muted: #666666;
+  --text-inverse: #2b2b2b;
+  --text-coord-light: #b58863;
+  --text-coord-dark: #f0d9b5;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-board: 0 4px 20px rgba(0, 0, 0, 0.6);
+
+  /* Bordes */
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.08);
+  --border-panel: 1px solid rgba(255, 255, 255, 0.06);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Tipografía */
+  --font-primary: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Merriweather', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  /* Transiciones */
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 350ms ease;
+}
+
+/* === Reset y Globals === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* === Utilidades === */
+.glass {
+  background: var(--bg-secondary);
+  border: var(--border-subtle);
+}
+
+/* Scrollbar personalizada — sutil */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* === Animaciones globales (sutiles) === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes checkPulse {
+  0%, 100% { box-shadow: inset 0 0 0 3px rgba(208, 0, 0, 0.5); }
+  50% { box-shadow: inset 0 0 0 3px rgba(208, 0, 0, 0.9), 0 0 12px rgba(208, 0, 0, 0.3); }
+}

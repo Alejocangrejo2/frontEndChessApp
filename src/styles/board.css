@@ -1,0 +1,173 @@
+/* ============================================
+   board.css — Tablero de ajedrez estilo clásico
+   ============================================
+   Tablero 8×8 con coordenadas, estilo lichess.
+   Piezas con relleno sólido y buen contraste.
+*/
+
+/* === Contenedor del tablero === */
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* === Tablero 8×8 grid — tamaño grande estilo lichess === */
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: min(600px, 88vw);
+  height: min(600px, 88vw);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: var(--shadow-board);
+  border: 2px solid #1a1a1a;
+}
+
+/* === Casilla individual === */
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Colores alternados del tablero — estilo lichess */
+.square--light {
+  background-color: var(--board-light);
+}
+
+.square--dark {
+  background-color: var(--board-dark);
+}
+
+/* === Estado: Pieza seleccionada === */
+.square--selected.square--light {
+  background-color: #f7ec5f !important;
+}
+
+.square--selected.square--dark {
+  background-color: #dbc934 !important;
+}
+
+/* === Estado: Movimiento legal (punto) === */
+.square--legal-move::after {
+  content: '';
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* === Estado: Captura legal (anillo) === */
+.square--legal-capture {
+  position: relative;
+}
+
+.square--legal-capture::after {
+  content: '';
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  width: 92%;
+  height: 92%;
+  border-radius: 50%;
+  border: 5px solid rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+/* === Estado: Último movimiento === */
+.square--last-move.square--light {
+  background-color: #cdd16a !important;
+}
+
+.square--last-move.square--dark {
+  background-color: #a9a238 !important;
+}
+
+/* === Estado: Rey en jaque === */
+.square--in-check {
+  animation: checkPulse 1.2s ease-in-out infinite;
+  background: radial-gradient(ellipse at center, rgba(255, 0, 0, 0.6) 0%, rgba(208, 0, 0, 0.35) 40%, transparent 72%) !important;
+}
+
+/* === Piezas — relleno sólido === */
+.piece {
+  font-size: min(4.2rem, 10.5vw);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Piezas blancas — relleno blanco sólido con borde oscuro grueso */
+.piece--white {
+  color: #ffffff;
+  -webkit-text-stroke: 1px #333333;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* Piezas negras — relleno negro sólido con borde claro */
+.piece--black {
+  color: #1a1a1a;
+  -webkit-text-stroke: 1px rgba(100, 100, 100, 0.5);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+/* === Coordenadas en casillas === */
+.square-coord {
+  position: absolute;
+  font-family: var(--font-primary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 3;
+  line-height: 1;
+}
+
+.square-coord--file {
+  bottom: 2px;
+  right: 4px;
+}
+
+.square-coord--rank {
+  top: 3px;
+  left: 4px;
+}
+
+/* Coordenadas con colores invertidos para legibilidad */
+.square--light .square-coord {
+  color: var(--text-coord-light);
+}
+
+.square--dark .square-coord {
+  color: var(--text-coord-dark);
+}
+
+/* === Responsive === */
+@media (max-width: 640px) {
+  .board {
+    width: 96vw;
+    height: 96vw;
+  }
+
+  .piece {
+    font-size: 10vw;
+  }
+}
